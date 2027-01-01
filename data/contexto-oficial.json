@@ -1,0 +1,384 @@
+{
+  "frescor": {
+    "coletadoEm": "2027-01-01",
+    "validadeDias": 30,
+    "revisarAte": "2027-01-31"
+  },
+  "kpis": [
+    {
+      "id": "sin-615",
+      "rotulo": "Reservatórios do SIN em 23/12/2026",
+      "valor": "61,5%",
+      "detalhe": "Da capacidade de armazenamento, contra 45,9% na mesma data de 2025.",
+      "fonte": "ONS, dados abertos EAR",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "variacao-ano",
+      "rotulo": "Variação contra um ano antes",
+      "valor": "+15,6 p.p.",
+      "detalhe": "De 45,9% para 61,5% no SIN; no Sudeste/Centro-Oeste, de 42,5% para 61,4%.",
+      "fonte": "ONS, dados abertos EAR",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "verde-janeiro",
+      "rotulo": "Bandeira de janeiro/2027",
+      "valor": "Verde, sem adicional",
+      "detalhe": "Quarto mês seguido sem cobrança extra, verde desde outubro/2026.",
+      "fonte": "Aneel",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "amarela-custo",
+      "rotulo": "Se fosse amarela, a cada 100 kWh",
+      "valor": "R$ 1,88",
+      "detalhe": "Vermelha patamar 1 custaria R$ 4,46 e o patamar 2, R$ 7,87 a cada 100 kWh, sem tributos.",
+      "fonte": "Aneel, valores das bandeiras",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "cenario-seco",
+      "rotulo": "Cenário seco da CCEE",
+      "valor": "Amarela em out e nov/2027",
+      "detalhe": "Na projeção central a verde dura 2027 inteiro; o aperto, se vier, é na transição seco e úmido.",
+      "fonte": "CCEE",
+      "dataFonte": "28/12/2026"
+    },
+    {
+      "id": "carga-janeiro",
+      "rotulo": "Carga prevista de janeiro/2027",
+      "valor": "91.850 MW médios (+8,1%)",
+      "detalhe": "Crescimento sobre janeiro/2026 em todas as regiões, com Norte e Nordeste na frente.",
+      "fonte": "ONS, previsão divulgada em 23/12/2026",
+      "dataFonte": "23/12/2026"
+    }
+  ],
+  "subsistemas": [
+    {
+      "id": "sin",
+      "codigo": "SIN",
+      "nome": "Sistema Interligado Nacional",
+      "nivel": 61.5,
+      "nivelAnoAnterior": 45.9,
+      "capacidadeMilMwMes": null,
+      "enaJaneiroPct": null,
+      "projecaoFimJaneiro": null,
+      "nota": "O sistema todo estava 15,6 pontos percentuais acima do mesmo dia de 2025. É esse nível, com as chuvas, que sustenta a bandeira verde de janeiro.",
+      "fonte": "ONS, energia armazenada por subsistema (EAR), dados abertos",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "seco",
+      "codigo": "SE/CO",
+      "nome": "Sudeste e Centro-Oeste",
+      "nivel": 61.4,
+      "nivelAnoAnterior": 42.5,
+      "capacidadeMilMwMes": 200,
+      "enaJaneiroPct": 81,
+      "projecaoFimJaneiro": 63.3,
+      "nota": "Concentra a maior capacidade de armazenamento do país, cerca de 200 mil MW-mês. A água que chega em janeiro deve ficar em 81% da média histórica e o subsistema deve fechar o mês em 63,3%.",
+      "fonte": "ONS, energia armazenada por subsistema (EAR), dados abertos",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "sul",
+      "codigo": "SUL",
+      "nome": "Sul",
+      "nivel": 86.6,
+      "nivelAnoAnterior": null,
+      "capacidadeMilMwMes": 20,
+      "enaJaneiroPct": 138,
+      "projecaoFimJaneiro": null,
+      "nota": "Subsistema mais cheio em 23/12/2026 e o único com chegada de água acima da média histórica em janeiro, 138% da MLT.",
+      "fonte": "ONS, energia armazenada por subsistema (EAR), dados abertos",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "nordeste",
+      "codigo": "NE",
+      "nome": "Nordeste",
+      "nivel": 57.7,
+      "nivelAnoAnterior": null,
+      "capacidadeMilMwMes": 52,
+      "enaJaneiroPct": 30,
+      "projecaoFimJaneiro": null,
+      "nota": "Nível intermediário, mas a chegada de água prevista para janeiro é a menor do país: 30% da média histórica.",
+      "fonte": "ONS, energia armazenada por subsistema (EAR), dados abertos",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "norte",
+      "codigo": "N",
+      "nome": "Norte",
+      "nivel": 42.4,
+      "nivelAnoAnterior": null,
+      "capacidadeMilMwMes": 16,
+      "enaJaneiroPct": 40,
+      "projecaoFimJaneiro": null,
+      "nota": "Subsistema mais apertado em 23/12/2026, abaixo de 50%, com chegada de água de janeiro em 40% da média histórica.",
+      "fonte": "ONS, energia armazenada por subsistema (EAR), dados abertos",
+      "dataFonte": "23/12/2026"
+    }
+  ],
+  "serieSin": [
+    {
+      "dataISO": "2026-01-01",
+      "rotulo": "01/01/2026",
+      "nivel": 45.7,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-03-01",
+      "rotulo": "01/03/2026",
+      "nivel": 60,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-05-01",
+      "rotulo": "01/05/2026",
+      "nivel": 70.9,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-05-31",
+      "rotulo": "31/05/2026",
+      "nivel": 72.3,
+      "tipo": "pico do ano",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-07-01",
+      "rotulo": "01/07/2026",
+      "nivel": 71.3,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-09-01",
+      "rotulo": "01/09/2026",
+      "nivel": 64.2,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-10-01",
+      "rotulo": "01/10/2026",
+      "nivel": 61.2,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-11-01",
+      "rotulo": "01/11/2026",
+      "nivel": 58.4,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-11-19",
+      "rotulo": "19/11/2026",
+      "nivel": 57.4,
+      "tipo": "mínimo do segundo semestre",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-12-01",
+      "rotulo": "01/12/2026",
+      "nivel": 59.2,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-12-23",
+      "rotulo": "23/12/2026",
+      "nivel": 61.5,
+      "tipo": "observado",
+      "fonte": "ONS, energia armazenada diária do SIN (EAR), dados abertos",
+      "dataFonte": "24/12/2026"
+    }
+  ],
+  "bandeiras": [
+    {
+      "id": "verde",
+      "rotulo": "Verde",
+      "adicional100kwh": 0,
+      "situacao": "Em vigor de outubro/2026 a janeiro/2027, quarto mês seguido sem adicional.",
+      "fonte": "Aneel, anúncio da bandeira de janeiro/2027",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "amarela",
+      "rotulo": "Amarela",
+      "adicional100kwh": 1.88,
+      "situacao": "Vigorou de maio a setembro/2026. É a cor que volta nos cenários secos de outubro e novembro/2027.",
+      "fonte": "Aneel, valores das bandeiras tarifárias",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "vermelha-1",
+      "rotulo": "Vermelha patamar 1",
+      "adicional100kwh": 4.46,
+      "situacao": "Sem acionamento em 2026 no recorte. Entra na calculadora como custo de estresse.",
+      "fonte": "Aneel, valores das bandeiras tarifárias",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "id": "vermelha-2",
+      "rotulo": "Vermelha patamar 2",
+      "adicional100kwh": 7.87,
+      "situacao": "Sem acionamento em 2026 no recorte. É o teto da calculadora de consumo.",
+      "fonte": "Aneel, valores das bandeiras tarifárias",
+      "dataFonte": "23/12/2026"
+    }
+  ],
+  "cenarios": [
+    {
+      "id": "ccee-base",
+      "nome": "CCEE, projeção central",
+      "meses": [
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde"
+      ],
+      "nota": "Projeção apresentada em 28/12/2026: bandeira verde durante 2027 e até o início de 2028. Projeção não é garantia e depende das chuvas do verão.",
+      "fonte": "CCEE, projeções de bandeira tarifária",
+      "dataFonte": "28/12/2026"
+    },
+    {
+      "id": "ccee-seco",
+      "nome": "CCEE, cenário seco",
+      "meses": [
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "amarela",
+        "amarela",
+        "verde"
+      ],
+      "nota": "No cenário mais seco da CCEE, a amarela volta em outubro e novembro de 2027, na transição do período seco para o úmido.",
+      "fonte": "CCEE, projeções de bandeira tarifária",
+      "dataFonte": "28/12/2026"
+    },
+    {
+      "id": "ampere",
+      "nome": "Ampere Consultoria",
+      "meses": [
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "verde",
+        "amarela",
+        null
+      ],
+      "nota": "Dez meses de verde, de janeiro a outubro/2027, com amarela em novembro. Dezembro não foi detalhado na divulgação do recorte.",
+      "fonte": "Ampere Consultoria, projeção divulgada em dezembro/2026",
+      "dataFonte": "12/2026"
+    },
+    {
+      "id": "bc-hipotese",
+      "nome": "Banco Central, hipótese de trabalho",
+      "meses": [
+        null,
+        null,
+        "verde",
+        null,
+        null,
+        "amarela",
+        null,
+        null,
+        "amarela",
+        null,
+        null,
+        null
+      ],
+      "nota": "Hipótese do Relatório de Política Monetária de dezembro/2026 para fins de projeção de inflação: verde em março, amarela em junho e setembro. Não é previsão de bandeira e os demais meses não foram publicados.",
+      "fonte": "Banco Central, Relatório de Política Monetária",
+      "dataFonte": "12/2026"
+    }
+  ],
+  "marcos": [
+    {
+      "dataISO": "2026-05-31",
+      "rotulo": "31/05/2026",
+      "titulo": "Pico do ano: 72,3%",
+      "detalhe": "Maior nível do SIN em 2026, ao fim do período chuvoso das principais bacias.",
+      "fonte": "ONS, dados abertos EAR",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-10-01",
+      "rotulo": "out/2026",
+      "titulo": "Bandeira verde volta",
+      "detalhe": "Verde acionada em outubro/2026, depois de amarela de maio a setembro/2026.",
+      "fonte": "Aneel",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "dataISO": "2026-11-19",
+      "rotulo": "19/11/2026",
+      "titulo": "Mínimo do semestre: 57,4%",
+      "detalhe": "Menor nível do segundo semestre, antes das chuvas de fim de ano reporem o sistema.",
+      "fonte": "ONS, dados abertos EAR",
+      "dataFonte": "24/12/2026"
+    },
+    {
+      "dataISO": "2026-12-23",
+      "rotulo": "23/12/2026",
+      "titulo": "Verde em janeiro/2027",
+      "detalhe": "Aneel mantém a verde pelo quarto mês, com o SIN em 61,5% contra 45,9% um ano antes.",
+      "fonte": "Aneel e ONS",
+      "dataFonte": "23/12/2026"
+    },
+    {
+      "dataISO": "2026-12-28",
+      "rotulo": "28/12/2026",
+      "titulo": "CCEE projeta verde em 2027",
+      "detalhe": "Projeção central verde o ano todo; no cenário seco, amarela em outubro e novembro.",
+      "fonte": "CCEE",
+      "dataFonte": "28/12/2026"
+    },
+    {
+      "dataISO": "2027-01-31",
+      "rotulo": "fim de jan/2027",
+      "titulo": "Bandeira de fevereiro",
+      "detalhe": "A cor de fevereiro/2027 é definida pela Aneel no fim de janeiro, conforme chuvas e nível dos reservatórios.",
+      "fonte": "Aneel, calendário de acionamento",
+      "dataFonte": "23/12/2026"
+    }
+  ]
+}

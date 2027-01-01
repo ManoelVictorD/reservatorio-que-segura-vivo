@@ -1,0 +1,11 @@
+RESERVATÓRIO QUE SEGURA VIVO: a bandeira verde segura 2027?
+SIN em 61,5% em 23/12/2026, pico de 72,3% em 31/05/2026, mínimo do semestre de 57,4% em 19/11/2026.
+Subsistemas exibidos: 5 de 5. Não publicado nunca vira zero.
+SUL Sul: 86,6% em 23/12/2026 (faixa confortavel; ano anterior não publicado no recorte; ENA de janeiro 138% da MLT)
+SIN Sistema Interligado Nacional: 61,5% em 23/12/2026 (faixa intermediaria; ano anterior 45,9%; ENA de janeiro não publicado no recorte)
+SE/CO Sudeste e Centro-Oeste: 61,4% em 23/12/2026 (faixa intermediaria; ano anterior 42,5%; ENA de janeiro 81% da MLT)
+NE Nordeste: 57,7% em 23/12/2026 (faixa intermediaria; ano anterior não publicado no recorte; ENA de janeiro 30% da MLT)
+N Norte: 42,4% em 23/12/2026 (faixa apertada; ano anterior não publicado no recorte; ENA de janeiro 40% da MLT)
+Cenários de 2027: CCEE central verde o ano todo; CCEE seco amarela em outubro e novembro; Ampere amarela em novembro; hipótese do Banco Central amarela em junho e setembro, sem detalhar os demais meses.
+Resumo gerado em 2027-01-01.
+Recorte de 01/01/2027: bandeira verde de janeiro/2027 (Aneel, 23/12/2026), reservatórios em 61,5% no SIN em 23/12/2026 (ONS) e projeções da CCEE de 28/12/2026. Projeção não é garantia: a cor de cada mês é definida pela Aneel no fim do mês anterior. Confira a bandeira vigente no canal oficial da Aneel antes de orçar. Este painel não é previsão hidrológica.

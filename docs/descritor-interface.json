@@ -1,0 +1,44 @@
+{
+  "nome": "reservatorio-que-segura-vivo",
+  "tipo_interface": "dashboard",
+  "secoes": [
+    "capa-medidor",
+    "indice-abas",
+    "filtros-cruzados",
+    "kpis-variacao",
+    "mapa-esquematico",
+    "distribuicao-faixas",
+    "ranking-nivel",
+    "serie-svg",
+    "matriz-cenarios",
+    "calculadora-bandeiras",
+    "tabela-ordenavel",
+    "consulta-csv-local",
+    "metodologia"
+  ],
+  "header_nav": "capa-escura-com-medidor-lateral",
+  "cards": {
+    "geometria": "cartao-borda-esquerda-rio",
+    "raio": "16px",
+    "sombra": "medidor-elevado",
+    "colunas": 3
+  },
+  "tipografia": {
+    "display": "Palatino Linotype",
+    "corpo": "Trebuchet MS",
+    "escala": "1.25"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "80rem"
+  },
+  "grafico": "svg-linha-serie-com-lista-textual",
+  "rolagem": "nativa",
+  "cores": [
+    "#e8efe9",
+    "#14231c",
+    "#146b4a",
+    "#1d6f8e",
+    "#c9a227"
+  ]
+}

@@ -1,0 +1,92 @@
+:root{--fundo:#e8efe9;--papel:#fbfdf8;--tinta:#14231c;--rio:#146b4a;--rio-escuro:#0e3b2e;--lago:#1d6f8e;--areia:#c9a227;--linha:#b9cdbd;--foco:#0b4f6c;--amarela:#8a6d00;--vermelha:#a11d1d;--toque: 44px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.55;overflow-wrap:anywhere}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--tinta);color:#fff;padding:.75rem 1rem;z-index:10}
+.skip-link:focus{left:0}
+.cabecalho-rio{background:var(--rio-escuro);color:#eef7ee;display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:2rem;align-items:center;padding:2.2rem clamp(1rem,4vw,3.5rem)}
+.selo-rio{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:#bfe3c8;font-weight:700}
+h1{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.04;margin:.4rem 0 1rem}
+.tinta-rio{color:#7fd6a4}
+.resumo-rio{font-size:1.05rem;max-width:70ch}
+.medidor{background:#fbfdf8;color:var(--tinta);border-radius:1rem;padding:1.2rem;text-align:center;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.25)}
+.medidor-valor{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-size:3.2rem;font-weight:700;color:var(--rio)}
+.medidor-rotulo{font-weight:700}
+.medidor-trilho{height:1.1rem;background:#dce8dc;border-radius:1rem;overflow:hidden;margin:.8rem 0}
+.medidor-nivel{display:block;height:100%;width:61.5%;background:linear-gradient(90deg,var(--lago),var(--rio))}
+.medidor-nota{font-size:.9rem}
+.trilha-visoes{display:flex;flex-wrap:wrap;gap:.5rem;max-width:80rem;margin:1rem auto 0;padding:0 clamp(1rem,4vw,3.5rem)}
+main{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,4vw,3.5rem) 3rem;min-width:0}
+.bloco-filtros,.quadro,.ficha-detalhe{background:var(--papel);border:1px solid var(--linha);border-radius:1rem;padding:1rem 1.2rem;margin-top:1rem}
+h2{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(1.25rem,2.3vw,1.7rem);margin:1.4rem 0 .7rem;color:var(--rio-escuro)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1rem}
+label{display:grid;gap:.35rem;font-weight:700;min-width:0}
+input,select,textarea{width:100%;min-width:0}
+input,select,textarea,button{min-height:var(--toque);font:inherit;padding:.45rem .6rem;border:1px solid var(--rio);border-radius:.6rem;background:#fff;color:var(--tinta)}
+button{cursor:pointer;background:var(--rio);color:#fff;font-weight:700}
+button:hover{background:var(--rio-escuro)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.aba{background:#fff;color:var(--rio-escuro);border-radius:2rem}
+.aba.ativa{background:var(--rio);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.kpi{border-left:.5rem solid var(--rio);background:#fff;border-top:1px solid var(--linha);border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:.9rem;border-radius:.6rem}
+.kpi-valor{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-size:1.7rem;font-weight:700;color:var(--rio-escuro)}
+.kpi-rotulo{font-weight:700}
+.kpi-fonte,.nota{font-size:.92rem}
+.mapa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;max-width:46rem}
+.uf{background:#e3f0e4;color:var(--rio-escuro);border:2px solid var(--rio);border-radius:.8rem;padding:.8rem;text-align:left;display:grid;gap:.2rem;height:auto}
+.uf strong{font-size:1.15rem}
+.uf.faixa-confortavel{background:#cdeeda}
+.uf.faixa-intermediaria{background:#eef3d8}
+.uf.faixa-apertada{background:#f6e3c8}
+.dist-linha,.rank-linha{display:grid;grid-template-columns:minmax(13rem,1fr) 2fr auto;gap:1rem;align-items:center;margin:.55rem 0}
+.barra{display:block;height:1.1rem;background:var(--lago);border-radius:1rem;min-width:2%}
+.rank-linha .barra{background:var(--rio)}
+.grafico{background:#fff;border:1px solid var(--linha);border-radius:.8rem;padding:.6rem}
+.grafico svg{width:100%;height:auto;display:block}
+.serie-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin-top:.8rem}
+.ponto{background:#fff;border:1px solid var(--linha);border-radius:.6rem;padding:.6rem;text-align:left;color:var(--tinta);display:grid;gap:.15rem;height:auto}
+.marcos{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.marco{display:grid;gap:.4rem;text-align:left;background:#fff;color:var(--tinta);border-top:.4rem solid var(--areia);padding:.9rem;height:auto;border-radius:.6rem}
+.matriz{display:grid;gap:.8rem}
+.cenario{background:#fff;border:1px solid var(--linha);border-radius:.8rem;padding:.9rem}
+.cenario h3{margin:.1rem 0 .6rem}
+.meses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.35rem}
+.mes{border-radius:.45rem;padding:.45rem .15rem;text-align:center;font-size:.82rem;font-weight:700;border:1px solid var(--linha);background:#f2f2f2;color:#444}
+.mes.verde{background:#cdeeda;color:var(--rio-escuro)}
+.mes.amarela{background:#ffe9a8;color:#5c4700}
+.mes.nao-publicado{background:#eee;color:#555;border-style:dashed}
+.destaque,.calculadora{background:#eef6ee;border:1px solid var(--linha);border-radius:.8rem;padding:1rem;margin-top:1rem}
+.calc-linha{display:grid;grid-template-columns:minmax(12rem,1fr) auto;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--linha)}
+.acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.tabela-rolavel{overflow-x:auto;max-width:100%;min-width:0}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid var(--linha);padding:.55rem;text-align:left}
+th{background:#e3f0e4}
+.ordenar{background:transparent;color:var(--rio-escuro);border:0;padding:.2rem;min-height:var(--toque);text-decoration:underline}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#eef6ee}
+textarea{width:100%}
+.ficha-detalhe{border-left:.5rem solid var(--lago);font-weight:700}
+.erro{color:var(--vermelha);font-weight:700}
+.rodape{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,4vw,3.5rem) 2rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width: 860px){.cabecalho-rio{grid-template-columns:1fr}.dist-linha,.rank-linha{grid-template-columns:1fr}.meses{grid-template-columns:repeat(6,minmax(0,1fr))}h1{font-size:2.1rem}.mapa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){
+  body,.cabecalho-rio,.bloco-filtros,.quadro,.ficha-detalhe,.kpi,.marco,.cenario,.ponto,table,.medidor{background:Canvas;color:CanvasText}
+  .selo-rio,.tinta-rio,.kpi-valor,.erro,.medidor-valor{color:CanvasText}
+  .bloco-filtros,.quadro,.ficha-detalhe,.kpi,th,td,.cenario,.ponto{border-color:CanvasText}
+  .ficha-detalhe{border-left-color:Highlight}
+  input,select,textarea,button{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}
+  button:disabled{color:GrayText;border-color:GrayText;opacity:1}
+  .aba{background:ButtonFace;color:ButtonText}
+  .aba.ativa{background:Highlight;color:HighlightText;outline:2px solid Highlight;outline-offset:-4px;text-decoration:underline}
+  .uf,.mes{background:ButtonFace;color:ButtonText;border:2px solid ButtonText}
+  .barra,.medidor-nivel{background:Highlight;border:1px solid CanvasText;forced-color-adjust:none}
+  tbody tr:hover{outline:2px solid Highlight;outline-offset:-2px}
+  a{color:LinkText}
+  :focus-visible{outline:3px solid Highlight;outline-offset:2px}
+  .skip-link{background:Canvas;color:LinkText;border:2px solid LinkText}
+}

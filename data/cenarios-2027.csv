@@ -1,0 +1,5 @@
+cenario;jan;fev;mar;abr;mai;jun;jul;ago;set;out;nov;dez;meses_amarelos;custo_anual_adicional_300kwh;meses_nao_publicados;fonte;data_fonte
+CCEE, projeção central;verde;verde;verde;verde;verde;verde;verde;verde;verde;verde;verde;verde;nenhum;0;0;CCEE, projeções de bandeira tarifária;28/12/2026
+CCEE, cenário seco;verde;verde;verde;verde;verde;verde;verde;verde;verde;amarela;amarela;verde;out nov;11,28;0;CCEE, projeções de bandeira tarifária;28/12/2026
+Ampere Consultoria;verde;verde;verde;verde;verde;verde;verde;verde;verde;verde;amarela;nao publicado;nov;5,64;1;Ampere Consultoria, projeção divulgada em dezembro/2026;12/2026
+Banco Central, hipótese de trabalho;nao publicado;nao publicado;verde;nao publicado;nao publicado;amarela;nao publicado;nao publicado;amarela;nao publicado;nao publicado;nao publicado;jun set;11,28;9;Banco Central, Relatório de Política Monetária;12/2026

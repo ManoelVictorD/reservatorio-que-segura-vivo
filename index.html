@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservatório Que Segura Vivo: a bandeira verde segura 2027?</title>
+<meta name="description" content="Dashboard BI completo da bandeira tarifária e dos reservatórios: SIN em 61,5% em 23/12/2026 contra 45,9% um ano antes, nível por subsistema, série de 2026, cenários da CCEE para 2027, custo por consumo, tabela exportável e metodologia com fonte e data.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Reservatório Que Segura Vivo">
+<meta property="og:description" content="Bandeira verde em janeiro/2027 com reservatórios em 61,5%. O painel mostra nível por subsistema, série, cenários de 2027 e quanto custaria a amarela no seu consumo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manoelvictord.github.io/reservatorio-que-segura-vivo/">
+<link rel="canonical" href="https://manoelvictord.github.io/reservatorio-que-segura-vivo/">
+<meta name="theme-color" content="#0e3b2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Reservatório Que Segura Vivo","url":"https://manoelvictord.github.io/reservatorio-que-segura-vivo/","description":"Dashboard BI da bandeira tarifária e dos reservatórios do SIN por subsistema, série, cenário e custo por consumo, com fonte e data em cada número.","inLanguage":"pt-BR","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho-rio">
+  <div class="texto-rio">
+    <p class="selo-rio">Sala de controle hídrica · Aneel e ONS, dezembro/2026 · fonte e data em cada número</p>
+    <h1>Reservatório Que <span class="tinta-rio">Segura</span> Vivo</h1>
+    <p class="resumo-rio">A bandeira de janeiro/2027 é <strong>verde, sem adicional</strong>, pelo quarto
+    mês seguido (Aneel, 23/12/2026). O que segura essa cor é o nível dos reservatórios:
+    <strong>61,5% no SIN em 23/12/2026, contra 45,9% um ano antes</strong> (ONS). Este painel
+    mostra onde a água está, como o ano se moveu, o que os cenários dizem de 2027 e quanto
+    custaria se a amarela voltasse no seu consumo. Projeção não é garantia.</p>
+    <p id="hero-fonte">Fontes principais: Aneel, 23/12/2026; ONS, dados abertos EAR, 23 e 24/12/2026; CCEE, 28/12/2026.</p>
+    <p class="frescor" id="frescor-aviso" role="status">Recorte coletado em 01/01/2027, revisar até 31/01/2027, quando sai a bandeira de fevereiro.</p>
+  </div>
+  <div class="medidor" aria-label="Medidor do SIN: 61,5% da cabecalho-riocidade em 23/12/2026">
+    <div class="medidor-valor">61,5%</div>
+    <div class="medidor-rotulo">SIN em 23/12/2026</div>
+    <div class="medidor-trilho" aria-hidden="true"><span class="medidor-nivel nivel-615"></span></div>
+    <div class="medidor-nota">+15,6 p.p. contra 45,9% em 23/12/2025 · ONS</div>
+  </div>
+</header>
+<nav class="trilha-visoes" aria-label="Visões do dashboard">
+  <button type="button" class="aba ativa" data-aba="panorama">Panorama</button>
+  <button type="button" class="aba" data-aba="serie">Série e subsistemas</button>
+  <button type="button" class="aba" data-aba="cenarios">Cenários de 2027</button>
+  <button type="button" class="aba" data-aba="custo">Custo e tabela</button>
+  <button type="button" class="aba" data-aba="metodologia">Metodologia e fontes</button>
+</nav>
+<main id="conteudo">
+  <section class="bloco-filtros" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Filtros que cruzam o painel</h2>
+    <div class="campos">
+      <label>Faixa de nível
+        <select id="filtro-faixa">
+          <option value="todos">Todas as faixas</option>
+          <option value="confortavel">Confortável (70% ou mais)</option>
+          <option value="intermediaria">Intermediária (50% a 69,9%)</option>
+          <option value="apertada">Apertada (abaixo de 50%)</option>
+        </select>
+      </label>
+      <label>Buscar subsistema
+        <input id="busca" type="search" autocomplete="off" placeholder="Ex.: Sul, Nordeste, SE/CO">
+      </label>
+      <label>Cenário de 2027 em destaque
+        <select id="filtro-cenario">
+          <option value="ccee-base">CCEE, projeção central</option>
+          <option value="ccee-seco" selected>CCEE, cenário seco</option>
+          <option value="ampere">Ampere Consultoria</option>
+          <option value="bc-hipotese">Banco Central, hipótese</option>
+        </select>
+      </label>
+      <label>Consumo mensal (kWh)
+        <input id="consumo" type="number" min="1" max="1000000" step="10" value="300" inputmode="numeric">
+      </label>
+    </div>
+    <p id="filtro-erro" class="erro" role="alert" hidden></p>
+    <p id="estado" role="status" aria-live="polite" aria-busy="true">Carregando o painel...</p>
+  </section>
+
+  <section class="quadro" id="quadro-panorama" aria-labelledby="titulo-kpis">
+    <h2 id="titulo-kpis">KPIs com variação e contexto</h2>
+    <div id="kpis" class="kpis"><div class="kpi-valor">61,5%</div><div class="kpi-valor">+15,6 p.p.</div><div class="kpi-valor">Verde, sem adicional</div></div>
+    <h2>Mapa esquemático dos subsistemas</h2>
+    <p class="nota">Posição esquemática por região, não é mapa geográfico. Clique em um subsistema para detalhar nível, ano anterior, cabecalho-riocidade e água que chega em janeiro.</p>
+    <div id="mapa" class="mapa" aria-label="Mapa esquemático dos subsistemas do SIN"></div>
+    <h2>Distribuição por faixa de nível</h2>
+    <div id="distribuicao" class="distribuicao"></div>
+    <h2>Ranking de nível em 23/12/2026</h2>
+    <div id="ranking" class="ranking"></div>
+  </section>
+
+  <section class="quadro" id="quadro-serie" hidden aria-labelledby="titulo-serie">
+    <h2 id="titulo-serie">Série do SIN em 2026: do pico ao mínimo e à reposição</h2>
+    <div id="grafico-serie" class="grafico" role="img" aria-label="Gráfico de linha do nível do SIN em 2026: começa em 45,7%, pico de 72,3% em 31/05, mínimo do semestre de 57,4% em 19/11 e 61,5% em 23/12."></div>
+    <div id="serie-lista" class="serie-lista"></div>
+    <h2>Marcos do episódio</h2>
+    <div id="marcos" class="marcos"></div>
+  </section>
+
+  <section class="quadro" id="quadro-cenarios" hidden aria-labelledby="titulo-cenarios">
+    <h2 id="titulo-cenarios">Cenários de bandeira em 2027, mês a mês</h2>
+    <p class="nota">Cada linha é uma fonte, com data. Mês que a fonte não detalhou aparece como
+    não publicado, nunca preenchido. A hipótese do Banco Central não é previsão de bandeira.</p>
+    <div id="matriz-cenarios" class="matriz"></div>
+    <div id="cenario-destaque" class="destaque"></div>
+  </section>
+
+  <section class="quadro" id="quadro-custo" hidden aria-labelledby="titulo-custo">
+    <h2 id="titulo-custo">Quanto custaria cada bandeira no seu consumo</h2>
+    <div id="calculadora" class="calculadora"></div>
+    <h2>Tabela detalhada dos subsistemas</h2>
+    <div class="acoes">
+      <button type="button" id="exportar-csv">Exportar subsistemas em CSV</button>
+      <button type="button" id="exportar-cenarios">Exportar cenários em CSV</button>
+    </div>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela rolável: subsistemas, nível, variação, cabecalho-riocidade e ENA">
+      <table id="tabela-subsistemas">
+        <caption>Subsistemas do SIN em 23/12/2026 (ONS). Clique no cabeçalho para ordenar. Não publicado nunca vira zero.</caption>
+        <thead><tr>
+          <th scope="col"><button type="button" class="ordenar" data-chave="nome">Subsistema</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-chave="nivel">Nível 23/12/2026</button></th>
+          <th scope="col">Ano anterior</th>
+          <th scope="col">Variação</th>
+          <th scope="col"><button type="button" class="ordenar" data-chave="cabecalho-riocidadeMilMwMes">Capacidade aprox.</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-chave="enaJaneiroPct">ENA jan/2027</button></th>
+          <th scope="col">Fonte</th>
+        </tr></thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </div>
+    <p id="vazio" hidden>Nenhum subsistema para esse filtro. Afrouxe a faixa ou a busca.</p>
+    <h2>Consulta local das suas unidades</h2>
+    <p class="nota">Cole um CSV <code>unidade;consumo_kwh</code>, uma unidade por linha. A conta roda
+    só no seu navegador, nada é enviado. O resultado cruza cada consumo com os quatro cenários.</p>
+    <label>CSV das unidades
+      <textarea id="csv-consulta" rows="4" placeholder="unidade;consumo_kwh&#10;Matriz;12000&#10;Filial Sul;3500"></textarea>
+    </label>
+    <div class="acoes"><button type="button" id="analisar-csv">Analisar CSV local</button></div>
+    <div id="resultado-csv" aria-live="polite"></div>
+  </section>
+
+  <section class="quadro" id="quadro-metodologia" hidden aria-labelledby="titulo-metodologia">
+    <h2 id="titulo-metodologia">Metodologia, qualidade e frescor</h2>
+    <ul>
+      <li>Bandeira de janeiro/2027 verde, quarto mês sem adicional: Aneel, 23/12/2026. A cor de fevereiro sai no fim de janeiro/2027.</li>
+      <li>Nível por subsistema em 23/12/2026 e série do SIN de 2026: ONS, energia armazenada (EAR), dados abertos, consulta de 24/12/2026.</li>
+      <li>Variação em pontos percentuais só onde o ano anterior foi publicado: SIN e Sudeste/Centro-Oeste. Nos demais, não publicado, nunca zero.</li>
+      <li>Cenários: CCEE central e seco de 28/12/2026; Ampere Consultoria de dezembro/2026; hipótese do Banco Central de dezembro/2026, que não é previsão. Mês não detalhado é não publicado.</li>
+      <li>Custo por bandeira: adicional da Aneel por 100 kWh (amarela R$ 1,88, vermelha 1 R$ 4,46, vermelha 2 R$ 7,87), sem tributos, que variam por estado e distribuidora.</li>
+      <li>Qualidade: 5 subsistemas, 11 pontos de série, 4 bandeiras, 4 cenários e 6 marcos, todos com fonte e data, validados por teste automático.</li>
+      <li>Frescor: coletado em 01/01/2027, revisar até 31/01/2027, com gate que falha ao vencer.</li>
+      <li>Limite: painel de leitura e orçamento. Não é previsão hidrológica nem substitui a bandeira oficial da Aneel.</li>
+    </ul>
+  </section>
+
+  <section id="ficha-detalhe" class="ficha-detalhe" hidden aria-live="polite" aria-label="Detalhe selecionado"></section>
+</main>
+<footer class="rodape">
+  <p>Reservatório Que Segura Vivo, código aberto MIT. Confira a bandeira vigente no canal
+  oficial da Aneel antes de orçar o ano.</p>
+</footer>
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>

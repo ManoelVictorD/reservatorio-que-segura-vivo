@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manoelvictord.github.io/reservatorio-que-segura-vivo/sitemap.xml

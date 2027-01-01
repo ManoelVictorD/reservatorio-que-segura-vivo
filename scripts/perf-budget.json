@@ -1,0 +1,10 @@
+{
+  "paths": [
+    "index.html",
+    "styles.css",
+    "src",
+    "observabilidade-ui.js"
+  ],
+  "maxBytes": 68243,
+  "nota": "medido 01/01/2027 no nascimento: 65618 bytes (dashboard BI com 5 visoes, serie SVG, matriz de cenarios e calculadora); budget = medido +4% (ratchet)"
+}
