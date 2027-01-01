@@ -2,7 +2,7 @@
   "description": "Dashboard BI da bandeira tarifária e dos reservatórios do SIN: nível por subsistema em 23/12/2026, série de 2026, cenários da CCEE para 2027, custo por consumo e tabela exportável, com fonte e data em cada número. Site estático, zero dependência de runtime.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "axe-core": "4.10.3",
+    "axe-core": "4.14.1",
     "knip": "6.57.0",
     "pixelmatch": "^8.0.0",
     "playwright-core": "^1.55.0",
